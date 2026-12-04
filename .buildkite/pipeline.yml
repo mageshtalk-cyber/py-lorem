@@ -5,12 +5,14 @@ steps:
   - label: ":python: sentence"
     key: sentence
     command: |
-      pip install -q .
       python -c "import loremipsum; print(loremipsum.sentence(max_char=20))" > result.txt
       cat result.txt
       buildkite-agent annotate --style info --context sentence < result.txt
     plugins:
       - docker#v5.14.0:
           image: "python:3.13"
+          propagate-uid-gid: true
           mount-buildkite-agent: true
+          environment:
+            - PYTHONDONTWRITEBYTECODE=1
           debug: true
