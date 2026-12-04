@@ -15,4 +15,18 @@ steps:
           mount-buildkite-agent: true
           environment:
             - PYTHONDONTWRITEBYTECODE=1
-          debug: true
+
+  - label: ":python: paragraph"
+    key: paragraph
+    depends_on: sentence
+    command: |
+      python -c "import loremipsum; print(loremipsum.paragraph(max_char=100))" > result2.txt
+      cat result2.txt
+      buildkite-agent annotate --style success --context paragraph < result2.txt
+    plugins:
+      - docker#v5.14.0:
+          image: "python:3.13"
+          propagate-uid-gid: true
+          mount-buildkite-agent: true
+          environment:
+            - PYTHONDONTWRITEBYTECODE=1
