@@ -40,7 +40,7 @@ steps:
       buildkite-agent artifact download result2.txt .
       cat result2.txt
 
-- label: ":hammer: Tests"
+ - label: ":hammer: Tests"
     command: echo "container sees [$$APP_USER]"
     plugins:
       - docker#v5.14.0:
